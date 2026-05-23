@@ -13,6 +13,8 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
       <maven.compiler.release>25</maven.compiler.release>
+      <slf4j-api.version>2.0.18</slf4j-api.version>
+      <logback-classic.version>1.5.32</logback-classic.version>
       <jsoup.version>1.22.2</jsoup.version>
       <junit.version>6.1.0</junit.version>
       <assertj.version>3.27.7</assertj.version>
@@ -21,6 +23,18 @@
 
     <dependencies>
 
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j-api.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>${logback-classic.version}</version>
+            <scope>compile</scope>
+        </dependency>
         <dependency>
             <groupId>org.jsoup</groupId>
             <artifactId>jsoup</artifactId>
