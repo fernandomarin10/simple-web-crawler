@@ -16,6 +16,8 @@
       <slf4j-api.version>2.0.18</slf4j-api.version>
       <logback-classic.version>1.5.32</logback-classic.version>
       <jsoup.version>1.22.2</jsoup.version>
+      <picocli.version>4.7.7</picocli.version>
+      <!--Testing-->
       <junit.version>6.1.0</junit.version>
       <assertj.version>3.27.7</assertj.version>
       <mockito.version>5.23.0</mockito.version>
@@ -40,6 +42,12 @@
             <groupId>org.jsoup</groupId>
             <artifactId>jsoup</artifactId>
             <version>${jsoup.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>info.picocli</groupId>
+            <artifactId>picocli</artifactId>
+            <version>${picocli.version}</version>
             <scope>compile</scope>
         </dependency>
 
@@ -77,6 +85,37 @@
                 <configuration>
                     <release>25</release>
                 </configuration>
+            </plugin>
+            <!-- AÑADE ESTE PLUGIN AQUÍ -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>org.webcrawler.App</mainClass>
+                                </transformer>
+                            </transformers>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
