@@ -14,16 +14,39 @@ A high-performance CLI web crawler built with **Java 25** and **Maven**, leverag
 ---
 
 ## Setup & Execution
-
 Extract the project ZIP archive and run these commands from the project root folder:
 
+## Running with Maven & Java
+
 ### 1. Build and Package
+
 ```bash
 mvn clean package -Dmaven.plugins.shade.resource.ManifestResourceTransformer.mainClass="org.webcrawler.App"
 ```
 ### 2. Run the Application
+
 ```bash
 java -jar target/webcrawler-1.0-SNAPSHOT.jar [https://crawlme.example.com](https://crawlme.example.com) -c 15 -t 5
+```
+
+## Running with Docker
+
+You can build and execute the application via Docker without needing Java 25 or Maven installed on your host machine.
+
+### 1. Build the Docker Image
+
+Run this command to compile the app and assemble a lightweight container image:
+
+```bash
+docker build -t webcrawler .
+```
+
+### 2. Run the Container
+
+Pass the target URL and configuration flags directly at the end of the command:
+
+```bash
+docker run --rm webcrawler https://crawlme.example.com -c 15 -t 5
 ```
 
 ### Options
